@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article} 
 
-\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[a4paper,margin=2cm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel} 
@@ -32,6 +32,7 @@
 }
 \usepackage{booktabs, multirow} % for borders and merged ranges
 \usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 \usepackage[lined,boxed,commentsnumbered, ruled,vlined,linesnumbered, english, onelanguage]{algorithm2e}
 
@@ -72,7 +73,7 @@
     \path (\ab*\m,-\m) rectangle node[right]{\tiny video a=\a\ fps} ++(\m,-\m);
     % resulting image number from video
     \foreach \x in {0,...,\bmo}{
-       \pgfmathsetmacro\u{int(\x*\a/\b)};
+       \pgfmathsetmacro\u{int(\x*\a/\b)}
        \draw[screen] (\a*\m*\x,-2*\m) rectangle node{\tiny \u} ++(\a*\m,-\m);
     }
     \path (\ab*\m,-2*\m) rectangle node[right]{\tiny video frame displayed} ++(\m,-\m);
@@ -192,7 +193,7 @@ A misalignment of the frame rate with respect to the refresh rate of the screen 
 
 Judder effect results from the historical fragmentation in terms of analog TV broadcasting standards (cf. \url{https://en.wikipedia.org/wiki/List_of_broadcast_video_formats}).
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \def\svgwidth{\columnwidth}
     \input{PAL-NTSC-SECAM.pdf_tex}
@@ -246,7 +247,7 @@ In the algorithm proposed, it is assumed that refresh rates higher than video fr
 Uneven displayed frame duration is caused by a misalignment between the duration between two screen refreshes and the video frame duration.
 The image displayed on the screen is the one sampled at the start of the refresh rate time period as illustrated in Figure~\ref{fig_judder} on which we see that the duration ratio between even and odd frames is $3:2$ (a.k.a. $3:2$ pulldown).
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \def\grid{1cm}
 \judderfig[\grid]{2}{5}
@@ -376,7 +377,7 @@ $r'_o \leftarrow \max(r'[])$\;
 \subsubsection{Relation to existing approaches}
 
 In practice, video players typically select refresh rates via heuristic priority tables or exact/multiple matching (e.g., Kodi, Plex, Android Media3/SurfaceFlinger), or actively resample A/V clocks (\texttt{mpv}).
-Naive remainder-minimization heuristics (minimizing $\modulo(r',f')$) fail on near-multiples such as $24\text{fps}\to 50\text{Hz}$ ($\modulo(50,24)=2$, yielding jarring $2\text{Hz}$ hitches instead of smoother $3:2$ pulldown at $60\text{Hz}$).
+Naive remainder-minimization heuristics (minimizing $\modulo(r',f')$) fail on cases such as $24\text{fps}\to 50\text{Hz}$ ($\modulo(50,24)=2$, yielding jarring $2\text{Hz}$ hitches instead of smoother $3:2$ pulldown at $60\text{Hz}$).
 By contrast, Propositions~\ref{prop_rem}--\ref{prop_block} formalize the two-length cadence ($\lfloor b/a\rfloor$ and $\lfloor b/a\rfloor+1$) as a classical Bresenham/Euclidean distribution, reducing refresh-rate selection to the $O(1)$ integer metric $g=\min(\modulo(r',f'),\,f'-\modulo(r',f'))$ that maximizes minority-duration frequency so uneven frames are spread evenly.
 Extending this purely arithmetical metric to jointly weight glitch distribution ($g$) and glitch amplitude ($1/r$) on high-refresh-rate displays (e.g., $120\text{Hz}$ vs. $60\text{Hz}$) is left for future work.
 
@@ -442,7 +443,7 @@ The following glitch analyses represent real cases:
 
 These specific refresh/frame rates are illustrated in Figure~\ref{fig_glitches} and a more comprehensive table is provided in Table~\ref{tab_glitches} covering a larger number of common refresh/frame rates.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \def\grid{0.40cm}
 \judderfig[\grid]{2}{5}
@@ -452,7 +453,7 @@ These specific refresh/frame rates are illustrated in Figure~\ref{fig_glitches} 
 \end{figure}
 
 %https://www.tablesgenerator.com/
-\begin{table}[]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{|r|r||r|r|r|r|r|r|r|r|r|}
 \hline\hline
