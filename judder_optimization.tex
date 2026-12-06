@@ -373,6 +373,13 @@ $r'_o \leftarrow \max(r'[])$\;
 %\end{minipage}
 \end{center}
 
+\subsubsection{Relation to existing approaches}
+
+In practice, video players typically select refresh rates via heuristic priority tables or exact/multiple matching (e.g., Kodi, Plex, Android Media3/SurfaceFlinger), or actively resample A/V clocks (\texttt{mpv}).
+Naive remainder-minimization heuristics (minimizing $\modulo(r',f')$) fail on near-multiples such as $24\text{fps}\to 50\text{Hz}$ ($\modulo(50,24)=2$, yielding jarring $2\text{Hz}$ hitches instead of smoother $3:2$ pulldown at $60\text{Hz}$).
+By contrast, Propositions~\ref{prop_rem}--\ref{prop_block} formalize the two-length cadence ($\lfloor b/a\rfloor$ and $\lfloor b/a\rfloor+1$) as a classical Bresenham/Euclidean distribution, reducing refresh-rate selection to the $O(1)$ integer metric $g=\min(\modulo(r',f'),\,f'-\modulo(r',f'))$ that maximizes minority-duration frequency so uneven frames are spread evenly.
+Extending this purely arithmetical metric to jointly weight glitch distribution ($g$) and glitch amplitude ($1/r$) on high-refresh-rate displays (e.g., $120\text{Hz}$ vs. $60\text{Hz}$) is left for future work.
+
 \subsection{Appendix: proofs}
 
 This subsection provides some proofs of the statements used in the document.
